@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Tarea 1 – Programación</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Tarea 1 – 30 Ejercicios</h1>
+    <p>Selecciona un ejercicio y pulsa <strong>Ejecutar</strong>:</p>
+  </header>
+
+  <main>
+    <label for="ejercicio">Elige ejercicio:</label>
+    <select id="ejercicio">
+      <optgroup label="Condicionales (1–10)">
+        <option value="1">1. Número positivo o negativo</option>
+        <option value="2">2. Costo de lápices</option>
+        <option value="3">3. Descuento en trajes</option>
+        <option value="4">4. Costo de viaje por autobús</option>
+        <option value="5">5. Consultorio médico</option>
+        <option value="6">6. Fábrica El Cometa</option>
+        <option value="7">7. Banco XYZ</option>
+        <option value="8">8. Paquetería internacional</option>
+        <option value="9">9. Clasificación de edades</option>
+        <option value="10">10. Días de la semana</option>
+      </optgroup>
+      <optgroup label="While (11–20)">
+        <option value="11">11. N números positivos/negativos</option>
+        <option value="12">12. N pedidos de lápices</option>
+        <option value="13">13. N compras de trajes</option>
+        <option value="14">14. N viajes en autobús</option>
+        <option value="15">15. N pacientes en consultorio</option>
+        <option value="16">16. N artículos fábrica</option>
+        <option value="17">17. N clientes banco</option>
+        <option value="18">18. N paquetes paquetería</option>
+        <option value="19">19. N personas con edades</option>
+        <option value="20">20. N números → días semana</option>
+      </optgroup>
+      <optgroup label="For/Arreglos (21–30)">
+        <option value="21">21. Arreglo números positivo/negativo</option>
+        <option value="22">22. Arreglo pedidos de lápices</option>
+        <option value="23">23. Arreglo precios de trajes</option>
+        <option value="24">24. Arreglo viajes autobús</option>
+        <option value="25">25. Arreglo citas médicas</option>
+        <option value="26">26. Arreglo artículos fábrica</option>
+        <option value="27">27. Arreglo clientes banco</option>
+        <option value="28">28. Arreglo paquetes paquetería</option>
+        <option value="29">29. Arreglo edades</option>
+        <option value="30">30. Arreglo días de la semana</option>
+      </optgroup>
+    </select>
+
+    <button id="btnRun">Ejecutar</button>
+  </main>
+
+  <!-- Enlazamos los archivos JS -->
+  <script src="ejercicios/condicionales.js"></script>
+  <script src="ejercicios/while.js"></script>
+  <script src="ejercicios/for.js"></script>
+  <script>
+    // Script que conecta el botón con la función del ejercicio
+    const btnRun = document.getElementById("btnRun");
+    const select = document.getElementById("ejercicio");
+
+    btnRun.addEventListener("click", () => {
+      const ex = parseInt(select.value);
+      const funcion = window[`ejercicio${ex}`];
+      if (typeof funcion === "function") {
+        funcion(); // ejecuta la función del ejercicio
+      } else {
+        alert("Ejercicio no implementado todavía");
+      }
+    });
+  </script>
+</body>
+</html>

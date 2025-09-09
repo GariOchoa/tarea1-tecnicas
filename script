@@ -1,0 +1,41 @@
+const select = document.getElementById("ejercicio");
+const inputsDiv = document.getElementById("inputs");
+const output = document.getElementById("output");
+const btnRun = document.getElementById("btnRun");
+
+function setInputs(fields) {
+  inputsDiv.innerHTML = "";
+  fields.forEach(f => {
+    const label = document.createElement("label");
+    label.textContent = f.label;
+    const input = document.createElement("input");
+    input.type = f.type || "text";
+    input.id = f.name;
+    label.appendChild(input);
+    inputsDiv.appendChild(label);
+  });
+}
+
+select.addEventListener("change", () => {
+  const ex = parseInt(select.value);
+  switch (ex) {
+    case 1: setInputs([{name:"num", label:"Número:"}]); break;
+    case 2: setInputs([{name:"cantidad", label:"Cantidad de lápices:"}]); break;
+    default: inputsDiv.innerHTML = "<p>Ejercicio listo para ejecutar directamente en consola.</p>";
+  }
+});
+
+btnRun.addEventListener("click", () => {
+  const ex = parseInt(select.value);
+  let result;
+  try {
+    switch (ex) {
+      case 1: result = ejercicio1(parseFloat(num.value)); break;
+      case 2: result = ejercicio2(parseInt(cantidad.value)); break;
+      default: result = "Ejercicio pendiente";
+    }
+    output.textContent = result;
+  } catch(e) {
+    output.textContent = "Error: " + e.message;
+  }
+});

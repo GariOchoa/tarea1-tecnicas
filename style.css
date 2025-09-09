@@ -1,0 +1,32 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 0;
+}
+header {
+  background: #0066cc;
+  color: white;
+  padding: 1rem;
+}
+main {
+  padding: 1rem;
+}
+label, select, input {
+  display: block;
+  margin: .5rem 0;
+}
+button {
+  margin-top: 1rem;
+  padding: .5rem 1rem;
+  border: none;
+  background: #0066cc;
+  color: white;
+  cursor: pointer;
+}
+pre {
+  background: #eee;
+  padding: 1rem;
+  margin-top: 1rem;
+  white-space: pre-wrap;
+}
